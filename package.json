@@ -12,10 +12,24 @@
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
-    "commands": [
+    "languages": [
       {
-        "command": "trainz-support-language.helloWorld",
-        "title": "Hello World"
+        "id": "trainzscript",
+        "aliases": [
+          "Trainz Script",
+          "TrainzScript"
+        ],
+        "extensions": [
+          ".gs"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "trainzscript",
+        "scopeName": "source.trainzscript",
+        "path": "./syntaxes/trainzscript.tmLanguage.json"
       }
     ]
   },

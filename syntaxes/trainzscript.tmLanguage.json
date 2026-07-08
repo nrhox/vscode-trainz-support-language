@@ -1,0 +1,497 @@
+{
+  "name": "Trainz Game Script",
+  "scopeName": "source.trainzscript",
+  "fileTypes": ["gs"],
+  "patterns": [
+    {
+      "captures": {
+        "1": {
+          "name": "keyword.other.include.trainzscript"
+        },
+        "2": {
+          "name": "string.quoted.double.trainzscript"
+        }
+      },
+      "match": "^\\s*(include)\\s+(\"[^ ;]*\")",
+      "name": "meta.include.trainzscript"
+    },
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#cast-expression"
+    },
+    { "include": "#inherited-call" },
+    {
+      "include": "#class"
+    },
+    {
+      "include": "#method-body"
+    }
+  ],
+  "repository": {
+    "inherited-call": {
+      "begin": "\\b(inherited)\\b\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.primitive.trainzscript"
+        },
+        "2": {
+          "name": "storage.type.primitive.trainzscript"
+        }
+      },
+      "end": "(\\))",
+      "endCaptures": {
+        "1": {
+          "name": "storage.type.primitive.trainzscript"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#method-body"
+        }
+      ]
+    },
+    "cast-expression": {
+      "begin": "\\b(cast)\\b\\s*(<)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.cast.trainzscript"
+        },
+        "2": {
+          "name": "punctuation.definition.typeparameters.begin.trainzscript"
+        }
+      },
+      "end": "(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.typeparameters.end.trainzscript"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#all-types"
+        }
+      ]
+    },
+    "class-static-access": {
+      "match": "\\b([A-Z_]\\w*)\\b\\s*(?=\\.)",
+      "captures": {
+        "1": {
+          "name": "entity.name.type.class.trainzscript"
+        }
+      }
+    },
+    "class": {
+      "begin": "(?=\\w?[\\w\\s]*(?:\\bclass\\b)\\s+\\w+)",
+      "end": "};",
+      "name": "meta.type.class.trainzscript",
+      "patterns": [
+        {
+          "include": "#storage-modifiers"
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "storage.modifier.class.trainzscript"
+            },
+            "2": {
+              "name": "entity.name.type.class.trainzscript"
+            }
+          },
+          "match": "(\\bclass)\\s+(\\w+)",
+          "name": "meta.type.class.identifier.trainzscript"
+        },
+        {
+          "begin": "\\bisclass\\b",
+          "beginCaptures": {
+            "0": {
+              "name": "storage.modifier.isclass.trainzscript"
+            }
+          },
+          "end": "(?={)",
+          "patterns": [
+            {
+              "include": "#class-inherits"
+            },
+            {
+              "include": "#comments"
+            }
+          ]
+        },
+        {
+          "begin": "{",
+          "end": "(?=};)",
+          "name": "meta.type.class.body.trainzscript",
+          "patterns": [
+            {
+              "include": "#class-body"
+            }
+          ]
+        }
+      ]
+    },
+    "class-body": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#cast-expression"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#storage-modifiers"
+        },
+        {
+          "include": "#method"
+        },
+        {
+          "include": "#variable-declaration"
+        },
+        {
+          "include": "#method-call"
+        },
+        {
+          "include": "#field-access"
+        }
+      ]
+    },
+    "class-inherits": {
+      "patterns": [
+        {
+          "match": "\\b([A-Za-z_]\\w*)\\b",
+          "name": "entity.other.inherited-class.trainzscript"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.trainzscript",
+          "begin": "//",
+          "end": "$"
+        },
+        {
+          "name": "comment.block.trainzscript",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "match": "\\b(true|false|null)\\b",
+          "name": "constant.language.trainzscript"
+        },
+        {
+          "match": "\\b(me)\\b",
+          "name": "variable.language.trainzscript"
+        },
+        {
+          "match": "\\b((0(x|X)[0-9a-fA-F]*)|(([0-9]+\\.?[0-9]*)|(\\.[0-9]+))((e|E)(\\+|-)?[0-9]+)?)([Ff])?\\b",
+          "name": "constant.numeric.trainzscript"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(return|break|case|continue|default|while|for|switch|if|else|wait|on)\\b",
+          "name": "keyword.control.trainzscript"
+        },
+        {
+          "match": "\\b(isclass|new|copy|size)\\b",
+          "name": "keyword.operator.trainzscript"
+        },
+        {
+          "match": "\\((bool|int|float|object|string)\\)",
+          "captures": {
+            "1": {
+              "name": "storage.type.primitive.trainzscript"
+            }
+          },
+          "name": "keyword.operator.trainzscript"
+        },
+        {
+          "match": "(==|!=|<=|>=|<|>)",
+          "name": "keyword.operator.comparison.trainzscript"
+        },
+        {
+          "match": "(=)",
+          "name": "keyword.operator.assignment.trainzscript"
+        },
+        {
+          "match": "(\\-|\\+|\\*|\\/|%)",
+          "name": "keyword.operator.arithmetic.trainzscript"
+        },
+        {
+          "match": "(!|\\band\\b|\\bor\\b)",
+          "name": "keyword.operator.logical.trainzscript"
+        },
+        {
+          "match": "(~|&|\\|\\^)",
+          "name": "keyword.operator.bitwise.trainzscript"
+        }
+      ]
+    },
+    "method": {
+      "begin": "(?!new)(?=\\b\\w+(?:\\s*\\[\\s*\\])?\\s+\\w+\\b\\s*\\()",
+      "end": "}|(?=;)",
+      "name": "meta.function.trainzscript",
+      "patterns": [
+        {
+          "include": "#storage-modifiers"
+        },
+        {
+          "begin": "(\\w+)\\s*\\(",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.name.function.trainzscript"
+            }
+          },
+          "end": "(?=\\))",
+          "name": "meta.function.identifier.trainzscript",
+          "patterns": [
+            { "include": "#all-types" },
+            {
+              "match": "\\b(\\w+)\\s*(?=,|\\))",
+              "captures": {
+                "1": {
+                  "name": "variable.parameter.trainzscript"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "begin": "(?=\\w.*\\s+\\w+\\s*\\()",
+          "end": "(?=\\w+\\s*\\()",
+          "name": "meta.function.return-type.trainzscript",
+          "patterns": [
+            {
+              "include": "#method-return-type"
+            }
+          ]
+        },
+        {
+          "begin": "{",
+          "end": "(?=})",
+          "name": "meta.function.body.trainzscript",
+          "patterns": [
+            {
+              "include": "#method-body"
+            }
+          ]
+        }
+      ]
+    },
+    "method-body": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#cast-expression"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#variable-declaration"
+        },
+        {
+          "include": "#class-static-access"
+        },
+        {
+          "include": "#inherited-call"
+        },
+        {
+          "include": "#method-call"
+        },
+        {
+          "include": "#field-access"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "begin": "{",
+          "end": "}",
+          "patterns": [
+            {
+              "include": "#method-body"
+            }
+          ]
+        }
+      ]
+    },
+    "method-return-type": {
+      "patterns": [
+        {
+          "include": "#all-types"
+        }
+      ]
+    },
+    "all-types": {
+      "patterns": [
+        {
+          "include": "#primitive-arrays"
+        },
+        {
+          "include": "#primitive-types"
+        },
+        {
+          "include": "#object-types"
+        },
+        {
+          "match": "void",
+          "name": "storage.type.void.trainzscript"
+        }
+      ]
+    },
+    "object-types": {
+      "patterns": [
+        {
+          "match": "\\b([A-Z_]\\w*\\s*\\[\\s*\\])",
+          "name": "entity.name.type.class.trainzscript"
+        },
+        {
+          "match": "\\b([A-Z_]\\w*)\\b",
+          "name": "entity.name.type.class.trainzscript"
+        }
+      ]
+    },
+    "primitive-arrays": {
+      "patterns": [
+        {
+          "match": "\\b(?:bool|int|float|object|string)\\s*\\[\\s*\\]",
+          "name": "storage.type.primitive.array.trainzscript"
+        }
+      ]
+    },
+    "primitive-types": {
+      "patterns": [
+        {
+          "match": "\\b(?:bool|int|float|object|string)\\b",
+          "name": "storage.type.primitive.trainzscript"
+        }
+      ]
+    },
+    "storage-modifiers": {
+      "match": "\\b(static|final|game|public|define|thread|secured|mandatory|native|obsolete)\\b",
+      "name": "storage.modifier.trainzscript"
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.trainzscript"
+            }
+          },
+          "end": "\"",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.trainzscript"
+            }
+          },
+          "name": "string.quoted.double.trainzscript",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.trainzscript"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.trainzscript"
+            }
+          },
+          "end": "'",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.trainzscript"
+            }
+          },
+          "name": "string.quoted.single.trainzscript",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.trainzscript"
+            }
+          ]
+        }
+      ]
+    },
+    "variable-declaration": {
+      "begin": "(?!new|else|return)(?=\\b(?:(\\w+)\\s+|(\\w+\\s*\\[\\s*\\])\\s*)(?:\\w+\\s*,\\s*)*\\w+\\s*(?:=|;))",
+      "end": "(?=;)",
+      "name": "meta.variable.declaration.trainzscript",
+      "patterns": [
+        {
+          "begin": "(?=\\b(?:(\\w+)\\s+|(\\w+\\s*\\[\\s*\\])\\s*)\\w+\\s*(?:,|=|;))",
+          "end": "(?=\\b\\w+\\s*(?:,|=|;))",
+          "patterns": [{ "include": "#all-types" }]
+        },
+        {
+          "match": "\\b(\\w+)\\b\\s*(?==|,|;)",
+          "name": "variable.other.trainzscript"
+        },
+        {
+          "begin": "=",
+          "beginCaptures": {
+            "0": { "name": "keyword.operator.assignment.trainzscript" }
+          },
+          "end": "(?=;)",
+          "patterns": [
+            { "include": "#cast-expression" },
+            { "include": "#method-body" }
+          ]
+        }
+      ]
+    },
+    "variable": {
+      "match": "\\b([a-z_]\\w*)\\b",
+      "captures": {
+        "1": {
+          "name": "variable.other.trainzscript"
+        }
+      }
+    },
+    "method-call": {
+      "match": "\\b(\\w+)\\s*(?=\\()",
+      "name": "entity.name.function.trainzscript"
+    },
+    "field-access": {
+      "match": "(?<=\\.)\\s*(\\w+)\\b\\s*(?!\\()",
+      "captures": {
+        "1": {
+          "name": "variable.other.trainzscript"
+        }
+      }
+    }
+  }
+}
