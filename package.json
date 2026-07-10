@@ -77,11 +77,13 @@
   "dependencies": {
     "vscode-languageclient": "^10.1.0",
     "vscode-languageserver": "^10.1.0",
-    "vscode-languageserver-textdocument": "^1.0.13"
+    "vscode-languageserver-textdocument": "^1.0.13",
+    "web-tree-sitter": "^0.26.10"
   },
   "allowScripts": {
     "vscode-languageserver@10.1.0": true,
     "vscode-languageclient@10.1.0": true,
-    "vscode-languageserver-textdocument@1.0.13": true
+    "vscode-languageserver-textdocument@1.0.13": true,
+    "web-tree-sitter@0.26.10": true
   }
 }
