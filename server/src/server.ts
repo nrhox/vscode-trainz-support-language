@@ -1,8 +1,10 @@
 import { TextDocument } from "vscode-languageserver-textdocument";
 import { createConnection, ProposedFeatures, TextDocuments, TextDocumentSyncKind } from "vscode-languageserver/node";
+import { DocumentManager } from "./document/document-manager";
 
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
+const manager = new DocumentManager();
 
 connection.onInitialize(() => {
   return {
@@ -17,11 +19,11 @@ connection.onInitialize(() => {
 });
 
 documents.onDidOpen((event) => {
-  console.log(event.document.uri);
+  manager.open(event.document);
 });
 
 documents.onDidChangeContent(event => {
-  console.log(event.document.uri);
+  manager.update(event.document);
 
   connection.sendDiagnostics({
     uri: event.document.uri,
@@ -31,6 +33,7 @@ documents.onDidChangeContent(event => {
 
 
 documents.onDidClose(event => {
+  manager.close(event.document.uri);
   connection.sendDiagnostics({
     uri: event.document.uri,
     diagnostics: []
