@@ -1,10 +1,12 @@
 import { TextDocument } from "vscode-languageserver-textdocument";
 import { createConnection, ProposedFeatures, TextDocuments, TextDocumentSyncKind } from "vscode-languageserver/node";
+import { CompletionProvider } from "./completion/completion-engine";
 import { DocumentManager } from "./document/document-manager";
 
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
 const manager = new DocumentManager();
+const completionProvider = new CompletionProvider();
 
 connection.onInitialize(() => {
   return {
@@ -40,5 +42,6 @@ documents.onDidClose(event => {
   });
 });
 
+completionProvider.register(connection);
 documents.listen(connection);
 connection.listen();
