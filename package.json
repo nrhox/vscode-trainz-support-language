@@ -56,7 +56,8 @@
     "pretest": "npm run build && npm run lint",
     "package": "npm run compile && node esbuild.js --production",
     "lint": "eslint client/src server/src",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "test:server": "mocha dist/server/**/*.test.js"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
